@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-//pantalla de inicio
+import 'package:google_fonts/google_fonts.dart';
+import 'screens/login_screen.dart';
+import 'screens/home_screen.dart'; // Importação nova
+import 'theme/app_colors.dart';
 
 void main() {
   runApp(const MiAppEducativa());
@@ -11,40 +14,23 @@ class MiAppEducativa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'App Educativo',
+      title: 'Mestre das Finanças', // Título traduzido
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        
-        primarySwatch: Colors.indigo,
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+        textTheme: GoogleFonts.robotoTextTheme(),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.indigo,
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           centerTitle: true,
-          elevation: 4,
         ),
       ),
-      // Rutas de navegación
       initialRoute: '/',
       routes: {
-        '/': (context) => const PantallaPlaceholder(), // Temporal
-        '/home': (context) => const PantallaPlaceholder(), // Temporal
-        '/creditos': (context) => const PantallaPlaceholder(), // Temporal
+        '/': (context) => const LoginScreen(),
+        '/home': (context) => const HomeScreen(), // Rota atualizada
       },
-    );
-  }
-}
-
-// Widget temporal para que la app no de error al compilar
-class PantallaPlaceholder extends StatelessWidget {
-  const PantallaPlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Construcción')),
-      body: const Center(child: Text('Pantalla en desarrollo')),
     );
   }
 }

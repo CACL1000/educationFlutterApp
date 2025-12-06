@@ -9,6 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0        # Para tipografía 
+  provider: ^6.1.1            # Para gestión de estado (Requisito técnico)
+  shared_preferences: ^2.2.2  # Para guardar datos simples localmente
+  font_awesome_flutter: ^10.6.0 # Íconos de finanzas
 
 dev_dependencies:
   flutter_test:
