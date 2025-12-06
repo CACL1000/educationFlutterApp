@@ -15,6 +15,10 @@ dependencies:
   shared_preferences: ^2.2.2  # Para guardar datos simples localmente
   font_awesome_flutter: ^10.6.0 # Íconos de finanzas
 
+  firebase_core: ^2.24.2       # Núcleo de Firebase
+  firebase_auth: ^4.16.0       # Para Login/Registro
+  cloud_firestore: ^4.14.0     # Base de datos 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

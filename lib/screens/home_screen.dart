@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
+import '../data/mock_data.dart';
+import 'module_content_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,7 +21,7 @@ class HomeScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pushReplacementNamed(context, '/');
             },
-          )
+          ),
         ],
       ),
       body: ListView(
@@ -48,36 +50,55 @@ class HomeScreen extends StatelessWidget {
             subtitle: 'Conceitos básicos sobre dinheiro e valor.',
             icon: FontAwesomeIcons.piggyBank,
             color: Colors.blueAccent,
-            route: '/modulo1', // Rota futura
+            // Modificamos la acción onTap
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ModuleContentScreen(module: MockData.modulo1),
+                ),
+              );
+            },
           ),
 
-          // Módulo 2: Orçamento Pessoal
+          // Módulo 2
           _buildModuleCard(
             context,
             title: 'Orçamento Pessoal',
             subtitle: 'Como controlar gastos e economizar.',
             icon: FontAwesomeIcons.chartLine,
             color: Colors.orangeAccent,
-            route: '/modulo2', // Rota futura
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Módulo em desenvolvimento')),
+              );
+            },
           ),
 
-          // Módulo 3: Investimentos
+          // Módulo 3
           _buildModuleCard(
             context,
             title: 'Investimentos',
             subtitle: 'Faça o seu dinheiro trabalhar para você.',
             icon: FontAwesomeIcons.seedling,
             color: Colors.green,
-            route: '/modulo3', // Rota futura
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Módulo em desenvolvimento')),
+              );
+            },
           ),
         ],
       ),
-      // Botão flutuante para Ranking 
+      // Botão flutuante para Ranking
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-           ScaffoldMessenger.of(context).showSnackBar(
-             const SnackBar(content: Text('Ranking será implementado em breve!')),
-           );
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Ranking será implementado em breve!'),
+            ),
+          );
         },
         label: const Text('Ranking'),
         icon: const Icon(Icons.emoji_events),
@@ -87,24 +108,22 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Widget customizado para os Cards 
-  Widget _buildModuleCard(BuildContext context,
-      {required String title,
-      required String subtitle,
-      required IconData icon,
-      required Color color,
-      required String route}) {
+  // Widget customizado para os Cards
+  Widget _buildModuleCard(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    // Cambiado String route por VoidCallback onTap
     return Card(
       elevation: 4,
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        onTap: () {
-          // Aqui vamos navegar para o conteúdo do módulo
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Abrindo $title...')),
-          );
-        },
+        onTap: onTap, // Usamos la función pasada
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(16),
